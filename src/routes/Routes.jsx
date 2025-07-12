@@ -10,6 +10,10 @@ import UserDashboardLayout from "../pages/dashboard/userDashboard/UserDashboardL
 import MyProfile from "../pages/dashboard/userDashboard/MyProfile";
 import Announcements from "../pages/dashboard/userDashboard/Announcements";
 import Register from "../pages/authentication/Register";
+import ManageMembers from "../pages/dashboard/adminDashboard/ManageMembers";
+import MakeAnnouncement from "../pages/dashboard/adminDashboard/MakeAnnouncement";
+import AgreementRequest from "../pages/dashboard/adminDashboard/AgreementRequest";
+import ManageCoupons from "../pages/dashboard/adminDashboard/ManageCoupons";
 
 
 export const router = createBrowserRouter([
@@ -41,13 +45,29 @@ export const router = createBrowserRouter([
         Component: UserDashboardLayout,
         children: [
             {
-                path: "profile",
+                path: "my-profile",
                 Component: MyProfile
             },
             {
                 path: "announcements",
                 Component: Announcements
-            }
+            },
+            {
+                path: "manage-members",
+                Component: ManageMembers
+            },
+            {
+                path: "make-announcement",
+                Component: MakeAnnouncement
+            },
+            {
+                path: "agreement-requests",
+                Component: AgreementRequest
+            },
+            {
+                path: "manage-coupons",
+                Component: ManageCoupons
+            },
         ]
     },
     {
