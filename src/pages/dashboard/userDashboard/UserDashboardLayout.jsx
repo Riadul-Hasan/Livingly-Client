@@ -66,7 +66,9 @@ const DashboardLayout = () => {
             {/* Sidebar */}
             <div className={`hidden md:flex flex-col bg-gradient-to-b from-indigo-700 to-indigo-900 text-white transition-all ${sidebarOpen ? 'w-60' : 'w-16'}`}>
                 <div className="p-4 flex justify-between items-center">
-                    <h1 className="text-lg font-bold">{sidebarOpen ? "Dashboard" : "DB"}</h1>
+                    <Link to="/">
+                        <h1 className="text-lg font-bold">{sidebarOpen ? "Dashboard" : "DB"}</h1>
+                    </Link>
                     <button onClick={() => setSidebarOpen(!sidebarOpen)}>{sidebarOpen ? "<" : ">"}</button>
                 </div>
 
