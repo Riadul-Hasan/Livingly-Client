@@ -28,6 +28,28 @@ const AuthProvider = ({ children }) => {
     }
 
 
+    const saveUserToDB = async (user) => {
+        const userProfile = {
+            name: user.displayName || "Unknown",
+            email: user.email,
+            photoURL: user.photoURL || ""
+        };
+
+        try {
+            const res = await fetch('http://localhost:3000/users', {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userProfile)
+            });
+            const data = await res.json();
+            console.log("User saved/updated in DB:", data);
+        } catch (error) {
+            console.error("Error saving user to DB:", error);
+        }
+    };
+
+
+
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
@@ -56,6 +78,7 @@ const AuthProvider = ({ children }) => {
         setLoading,
         updateUser,
         googlePopUp,
+        saveUserToDB,
     }
 
     return <AuthContext value={authData}>{children}</AuthContext>
