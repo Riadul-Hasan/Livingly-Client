@@ -8,7 +8,7 @@ import { FiLogIn, FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import { AuthContext } from '../../provider/AuthProvider';
 
 const Login = () => {
-    const { signInUser, setUser, googlePopUp } = useContext(AuthContext);
+    const { signInUser, setUser, googlePopUp, saveUserToDB } = useContext(AuthContext);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -46,6 +46,7 @@ const Login = () => {
         googlePopUp()
             .then(result => {
                 const userNow = result.user;
+                saveUserToDB(userNow)
                 Swal.fire({
                     title: "Login Successful",
                     icon: "success",
