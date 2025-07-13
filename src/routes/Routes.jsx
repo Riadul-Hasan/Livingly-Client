@@ -18,6 +18,7 @@ import MyMemberProfile from "../pages/dashboard/memberDashboard/MyMemberProfile"
 import MakePayment from "../pages/dashboard/memberDashboard/MakePayment";
 import PaymentHistory from "../pages/dashboard/memberDashboard/PaymentHistory";
 import MyApartment from "../pages/dashboard/memberDashboard/MyApartment";
+import PaymentCheckout from "../pages/dashboard/memberDashboard/PaymentCheckout";
 
 
 export const router = createBrowserRouter([
@@ -79,6 +80,10 @@ export const router = createBrowserRouter([
             {
                 path: "make-payment",
                 Component: MakePayment
+            },
+            {
+                path: "payment-checkout",
+                Component: PaymentCheckout
             },
             {
                 path: "payment-history",
