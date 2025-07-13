@@ -86,9 +86,10 @@ const PaymentForm = () => {
             return;
         }
 
+
         const paymentRecord = {
-            username: paymentData.username,
-            userEmail: paymentData.userEmail,
+            username: paymentData.name,
+            userEmail: paymentData.email,
             floor: paymentData.floor,
             block: paymentData.block,
             apartmentNo: paymentData.apartmentNo,
