@@ -14,6 +14,10 @@ import ManageMembers from "../pages/dashboard/adminDashboard/ManageMembers";
 import MakeAnnouncement from "../pages/dashboard/adminDashboard/MakeAnnouncement";
 import AgreementRequest from "../pages/dashboard/adminDashboard/AgreementRequest";
 import ManageCoupons from "../pages/dashboard/adminDashboard/ManageCoupons";
+import MyMemberProfile from "../pages/dashboard/memberDashboard/MyMemberProfile";
+import MakePayment from "../pages/dashboard/memberDashboard/MakePayment";
+import PaymentHistory from "../pages/dashboard/memberDashboard/PaymentHistory";
+import MyApartment from "../pages/dashboard/memberDashboard/MyApartment";
 
 
 export const router = createBrowserRouter([
@@ -67,6 +71,26 @@ export const router = createBrowserRouter([
             {
                 path: "manage-coupons",
                 Component: ManageCoupons
+            },
+            {
+                path: "my-profileMember",
+                Component: MyMemberProfile
+            },
+            {
+                path: "make-payment",
+                Component: MakePayment
+            },
+            {
+                path: "payment-history",
+                Component: PaymentHistory
+            },
+            {
+                path: "my-apartment",
+                Component: MyApartment
+            },
+            {
+                path: "announcements",
+                Component: Announcements
             },
         ]
     },

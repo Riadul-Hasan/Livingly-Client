@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import axios from "axios";
 
 import { AuthContext } from "../../provider/AuthProvider";
+import Swal from "sweetalert2";
 
 const Apartment = () => {
     const { user } = useContext(AuthContext);
@@ -74,7 +75,11 @@ const Apartment = () => {
 
         try {
             const res = await axios.post("http://localhost:3000/agreements", agreementData);
-            toast.success("Agreement requested successfully!");
+            Swal.fire({
+                title: "Request Done! Wait for admin approval",
+                icon: "success",
+                draggable: true
+            });
         } catch (error) {
             toast.error(error.response?.data?.message || "Failed to request agreement");
         }

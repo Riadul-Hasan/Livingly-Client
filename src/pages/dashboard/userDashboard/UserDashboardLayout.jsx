@@ -41,11 +41,11 @@ const DashboardLayout = () => {
     if (role === "member") {
         navItems.push(
             { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
-            { path: "/dashboard/my-profile", name: "My Profile", icon: <FiUser /> },
-            { path: "/dashboard/announcements", name: "Announcements", icon: <FiBell /> },
+            { path: "/dashboard/my-profileMember", name: "My Profile", icon: <FiUser /> },
             { path: "/dashboard/make-payment", name: "Make Payment", icon: <FiDollarSign /> },
             { path: "/dashboard/payment-history", name: "Payment History", icon: <FiClock /> },
-            { path: "/dashboard/my-apartment", name: "My Apartment", icon: <FiMapPin /> }
+            { path: "/dashboard/my-apartment", name: "My Apartment", icon: <FiMapPin /> },
+            { path: "/dashboard/announcements", name: "Announcements", icon: <FiBell /> },
         );
     }
 

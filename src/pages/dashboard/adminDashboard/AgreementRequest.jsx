@@ -81,7 +81,7 @@ const AgreementRequest = () => {
     };
 
     return (
-        <div className="max-w-5xl mx-auto p-4">
+        <div className="w-full mx-auto p-4">
             <h2 className="text-2xl font-semibold mb-4">Agreement Requests</h2>
 
             {isLoading ? (
