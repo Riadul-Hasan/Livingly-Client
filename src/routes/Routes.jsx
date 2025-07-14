@@ -19,6 +19,7 @@ import MakePayment from "../pages/dashboard/memberDashboard/MakePayment";
 import PaymentHistory from "../pages/dashboard/memberDashboard/PaymentHistory";
 import MyApartment from "../pages/dashboard/memberDashboard/MyApartment";
 import PaymentCheckout from "../pages/dashboard/memberDashboard/PaymentCheckout";
+import AdminProfile from "../pages/dashboard/adminDashboard/AdminProfile";
 
 
 export const router = createBrowserRouter([
@@ -60,6 +61,10 @@ export const router = createBrowserRouter([
             {
                 path: "manage-members",
                 Component: ManageMembers
+            },
+            {
+                path: "admin-profile",
+                Component: AdminProfile
             },
             {
                 path: "make-announcement",

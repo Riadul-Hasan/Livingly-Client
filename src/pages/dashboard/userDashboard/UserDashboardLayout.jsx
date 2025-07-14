@@ -7,6 +7,7 @@ import {
     FiTag, FiPieChart, FiSettings
 } from 'react-icons/fi';
 import { AuthContext } from '../../../provider/AuthProvider';
+import { RiAdminFill } from 'react-icons/ri';
 
 const DashboardLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -40,18 +41,19 @@ const DashboardLayout = () => {
 
     if (role === "member") {
         navItems.push(
-            { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
+            // { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
             { path: "/dashboard/my-profileMember", name: "My Profile", icon: <FiUser /> },
             { path: "/dashboard/make-payment", name: "Make Payment", icon: <FiDollarSign /> },
             { path: "/dashboard/payment-history", name: "Payment History", icon: <FiClock /> },
-            { path: "/dashboard/my-apartment", name: "My Apartment", icon: <FiMapPin /> },
+            // { path: "/dashboard/my-apartment", name: "My Apartment", icon: <FiMapPin /> },
             { path: "/dashboard/announcements", name: "Announcements", icon: <FiBell /> },
         );
     }
 
     if (role === "admin") {
         navItems.push(
-            { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
+            // { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
+            { path: "/dashboard/admin-profile", name: "Admin Profile", icon: <RiAdminFill /> },
             { path: "/dashboard/manage-members", name: "Manage Members", icon: <FiUsers /> },
             { path: "/dashboard/make-announcement", name: "Make Announcement", icon: <FiFileText /> },
             { path: "/dashboard/agreement-requests", name: "Agreement Requests", icon: <FiMessageSquare /> },
@@ -67,7 +69,7 @@ const DashboardLayout = () => {
             <div className={`hidden md:flex flex-col bg-gradient-to-b from-indigo-700 to-indigo-900 text-white transition-all ${sidebarOpen ? 'w-60' : 'w-16'}`}>
                 <div className="p-4 flex justify-between items-center">
                     <Link to="/">
-                        <h1 className="text-lg font-bold">{sidebarOpen ? "Dashboard" : "DB"}</h1>
+                        <h1 className="text-lg font-bold">{sidebarOpen ? "Livingly" : "DB"}</h1>
                     </Link>
                     <button onClick={() => setSidebarOpen(!sidebarOpen)}>{sidebarOpen ? "<" : ">"}</button>
                 </div>

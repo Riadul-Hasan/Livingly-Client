@@ -1,5 +1,5 @@
 import { useLocation } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
     Elements,
@@ -23,6 +23,17 @@ const PaymentForm = () => {
     const [discountPercentage, setDiscountPercentage] = useState(0);
     const [applyingCoupon, setApplyingCoupon] = useState(false);
     const [processing, setProcessing] = useState(false);
+    const [clientSecret, setClientSecret] = useState("");
+
+    useEffect(() => {
+        fetch("http://localhost:3000/create-payment-intent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: discountedRent }),
+        })
+            .then((res) => res.json())
+            .then((data) => setClientSecret(data.clientSecret));
+    }, [discountedRent]);
 
     const handleApplyCoupon = async () => {
         if (!couponCode.trim()) {
@@ -40,7 +51,7 @@ const PaymentForm = () => {
             const data = await res.json();
 
             if (data.valid && data.coupon.isActive) {
-                const discount = data.coupon.discount; // using your property name
+                const discount = data.coupon.discount;
                 const discountAmount = (paymentData.rent * discount) / 100;
                 const newRent = paymentData.rent - discountAmount;
 
@@ -71,13 +82,14 @@ const PaymentForm = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!stripe || !elements) return;
+        if (!stripe || !elements || !clientSecret) return;
 
         setProcessing(true);
 
-        const { paymentMethod, error } = await stripe.createPaymentMethod({
-            type: "card",
-            card: elements.getElement(CardElement),
+        const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: elements.getElement(CardElement),
+            },
         });
 
         if (error) {
@@ -86,52 +98,54 @@ const PaymentForm = () => {
             return;
         }
 
+        if (paymentIntent.status === "succeeded") {
+            const paymentRecord = {
+                username: paymentData.username,
+                userEmail: paymentData.userEmail,
+                floor: paymentData.floor,
+                block: paymentData.block,
+                apartmentNo: paymentData.apartmentNo,
+                rent: discountedRent,
+                originalRent: paymentData.rent,
+                discountPercentage,
+                couponCode: couponCode || null,
+                month: paymentData.month,
+                paymentIntentId: paymentIntent.id,
+                paymentDate: new Date(),
+                status: "paid",
+            };
 
-        const paymentRecord = {
-            username: paymentData.name,
-            userEmail: paymentData.email,
-            floor: paymentData.floor,
-            block: paymentData.block,
-            apartmentNo: paymentData.apartmentNo,
-            rent: discountedRent,
-            originalRent: paymentData.rent,
-            discountPercentage,
-            couponCode: couponCode || null,
-            month: paymentData.month,
-            paymentMethodId: paymentMethod.id,
-            paymentDate: new Date(),
-            status: "paid",
-        };
-
-        try {
-            const res = await fetch("http://localhost:3000/payments", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(paymentRecord),
-            });
-
-            const result = await res.json();
-
-            if (result.insertedId) {
-                Swal.fire({
-                    icon: "success",
-                    title: "Payment Successful",
-                    text: "Your payment has been recorded successfully!",
+            try {
+                const res = await fetch("http://localhost:3000/payments", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(paymentRecord),
                 });
-            } else {
+
+                const result = await res.json();
+
+                if (result.insertedId) {
+                    Swal.fire({
+                        icon: "success",
+                        title: "Payment Successful",
+                        text: "Your payment has been recorded successfully!",
+                    });
+                } else {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Payment Failed",
+                        text: "Something went wrong. Please try again.",
+                    });
+                }
+            } catch (error) {
                 Swal.fire({
                     icon: "error",
-                    title: "Payment Failed",
-                    text: "Something went wrong. Please try again.",
+                    title: "Server Error",
+                    text: "Failed to save payment. Please try again.",
                 });
             }
-        } catch (error) {
-            Swal.fire({
-                icon: "error",
-                title: "Server Error",
-                text: "Failed to process payment. Please try again.",
-            });
         }
+
         setProcessing(false);
     };
 
