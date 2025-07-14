@@ -89,6 +89,10 @@ const PaymentForm = () => {
         const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
             payment_method: {
                 card: elements.getElement(CardElement),
+                billing_details: {
+                    name: paymentData.name,
+                    email: paymentData.email,
+                },
             },
         });
 
@@ -100,16 +104,16 @@ const PaymentForm = () => {
 
         if (paymentIntent.status === "succeeded") {
             const paymentRecord = {
-                username: paymentData.username,
-                userEmail: paymentData.userEmail,
+                name: paymentData.name,
+                email: paymentData.email,
                 floor: paymentData.floor,
                 block: paymentData.block,
                 apartmentNo: paymentData.apartmentNo,
+                month: paymentData.month,
                 rent: discountedRent,
                 originalRent: paymentData.rent,
                 discountPercentage,
                 couponCode: couponCode || null,
-                month: paymentData.month,
                 paymentIntentId: paymentIntent.id,
                 paymentDate: new Date(),
                 status: "paid",
@@ -157,20 +161,20 @@ const PaymentForm = () => {
             <h2 className="text-2xl font-semibold text-center">Complete Your Payment</h2>
 
             <div className="space-y-1">
-                <p><strong>Name:</strong> {paymentData.username}</p>
-                <p><strong>Email:</strong> {paymentData.userEmail}</p>
+                <p><strong>Name:</strong> {paymentData.name}</p>
+                <p><strong>Email:</strong> {paymentData.email}</p>
                 <p><strong>Floor:</strong> {paymentData.floor}</p>
                 <p><strong>Block:</strong> {paymentData.block}</p>
                 <p><strong>Apartment No:</strong> {paymentData.apartmentNo}</p>
                 <p><strong>Month:</strong> {paymentData.month}</p>
-                <p><strong>Original Rent:</strong> ৳ {paymentData.rent}</p>
+                <p><strong>Original Rent:</strong> ${paymentData.rent}</p>
                 {discountPercentage > 0 && (
                     <p className="text-green-600">
                         <strong>Discount Applied:</strong> {discountPercentage}% off
                     </p>
                 )}
                 <p className="text-indigo-600 font-semibold">
-                    Total to Pay: ৳ {discountedRent.toFixed(2)}
+                    Total to Pay: ${discountedRent.toFixed(2)}
                 </p>
             </div>
 
@@ -201,7 +205,7 @@ const PaymentForm = () => {
                 disabled={!stripe || processing}
                 className="btn btn-primary w-full"
             >
-                {processing ? "Processing..." : `Pay ৳${discountedRent.toFixed(2)}`}
+                {processing ? "Processing..." : `Pay $${discountedRent.toFixed(2)}`}
             </button>
         </form>
     );

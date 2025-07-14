@@ -1,9 +1,10 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../../provider/AuthProvider";
+import { getAuth } from "firebase/auth";
 
 const PaymentHistory = () => {
-    const { user } = use(AuthContext)
+    const { user } = useContext(AuthContext);
     const [payments, setPayments] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -12,10 +13,25 @@ const PaymentHistory = () => {
             if (!user?.email) return;
 
             try {
-                const res = await fetch(`http://localhost:3000/payments?email=${user.email}`);
+                const auth = getAuth();
+                const token = await auth.currentUser.getIdToken();
+
+                const res = await fetch(`http://localhost:3000/payments?email=${user.email}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+
+                if (!res.ok) {
+                    throw new Error("Failed to fetch payment history");
+                }
+
                 const data = await res.json();
                 setPayments(data);
             } catch (error) {
+                console.error(error);
                 Swal.fire({
                     icon: "error",
                     title: "Error",
