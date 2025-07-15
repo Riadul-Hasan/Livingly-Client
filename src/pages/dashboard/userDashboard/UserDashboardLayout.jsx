@@ -2,7 +2,7 @@ import { Outlet, Link, useLocation } from 'react-router';
 import { useState, useEffect, useContext } from 'react';
 import {
     FiHome, FiUser, FiBell, FiMenu, FiLogOut,
-    FiDollarSign, FiClock, FiMapPin,
+    FiDollarSign, FiClock,
     FiUsers, FiFileText, FiMessageSquare,
     FiTag, FiPieChart, FiSettings
 } from 'react-icons/fi';
@@ -13,6 +13,7 @@ const DashboardLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [role, setRole] = useState(null);
+    const [roleLoading, setRoleLoading] = useState(true);
     const location = useLocation();
     const { user } = useContext(AuthContext);
 
@@ -20,11 +21,23 @@ const DashboardLayout = () => {
         const fetchRole = async () => {
             if (!user?.email) return;
             try {
-                const res = await fetch(`http://localhost:3000/users/${user.email}`);
+                const token = await user.getIdToken();
+                const res = await fetch(`http://localhost:3000/users/${user.email}`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+                if (!res.ok) {
+                    console.error("Failed to fetch user role, status:", res.status);
+                    return;
+                }
                 const data = await res.json();
+                console.log("Fetched role:", data.role);
                 setRole(data.role);
             } catch (err) {
                 console.error("Failed to fetch user role:", err);
+            } finally {
+                setRoleLoading(false);
             }
         };
         fetchRole();
@@ -41,18 +54,15 @@ const DashboardLayout = () => {
 
     if (role === "member") {
         navItems.push(
-            // { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
             { path: "/dashboard/my-profileMember", name: "My Profile", icon: <FiUser /> },
             { path: "/dashboard/make-payment", name: "Make Payment", icon: <FiDollarSign /> },
             { path: "/dashboard/payment-history", name: "Payment History", icon: <FiClock /> },
-            // { path: "/dashboard/my-apartment", name: "My Apartment", icon: <FiMapPin /> },
             { path: "/dashboard/announcements", name: "Announcements", icon: <FiBell /> },
         );
     }
 
     if (role === "admin") {
         navItems.push(
-            // { path: "/dashboard/home", name: "Dashboard", icon: <FiHome /> },
             { path: "/dashboard/admin-profile", name: "Admin Profile", icon: <RiAdminFill /> },
             { path: "/dashboard/manage-members", name: "Manage Members", icon: <FiUsers /> },
             { path: "/dashboard/make-announcement", name: "Make Announcement", icon: <FiFileText /> },
@@ -60,6 +70,14 @@ const DashboardLayout = () => {
             { path: "/dashboard/manage-coupons", name: "Manage Coupons", icon: <FiTag /> },
             { path: "/dashboard/reports", name: "Reports", icon: <FiPieChart /> },
             { path: "/dashboard/settings", name: "System Settings", icon: <FiSettings /> }
+        );
+    }
+
+    if (roleLoading) {
+        return (
+            <div className="flex justify-center items-center h-screen">
+                <p className="text-gray-500">Loading dashboard...</p>
+            </div>
         );
     }
 

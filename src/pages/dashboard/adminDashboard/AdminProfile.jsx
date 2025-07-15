@@ -3,21 +3,34 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { AuthContext } from "../../../provider/AuthProvider";
 
-const fetchAdminSummary = async () => {
-    const { data } = await axios.get("http://localhost:3000/admin/summary");
+const fetchAdminSummary = async (user) => {
+    if (!user) throw new Error("User not authenticated");
+
+    const token = await user.getIdToken();
+
+    const { data } = await axios.get("http://localhost:3000/admin/summary", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
     return data;
 };
 
 const AdminProfile = () => {
     const { user } = useContext(AuthContext);
 
-    const { data, isLoading, isError } = useQuery({
-        queryKey: ["adminSummary"],
-        queryFn: fetchAdminSummary,
+    const { data, isLoading, isError, error } = useQuery({
+        queryKey: ["adminSummary", user?.email],
+        queryFn: () => fetchAdminSummary(user),
+        enabled: !!user, // ensure user exists before fetching
     });
 
     if (isLoading) return <p className="text-center mt-10">Loading admin summary...</p>;
-    if (isError) return <p className="text-center mt-10 text-red-500">Failed to load admin summary.</p>;
+    if (isError) {
+        console.error(error);
+        return <p className="text-center mt-10 text-red-500">Failed to load admin summary.</p>;
+    }
 
     return (
         <div className="max-w-xl mx-auto bg-white shadow rounded p-6 mt-8">

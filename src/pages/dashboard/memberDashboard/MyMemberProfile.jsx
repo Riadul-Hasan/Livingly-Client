@@ -2,55 +2,93 @@ import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { AuthContext } from "../../../provider/AuthProvider";
 
-const MyProfile = () => {
+const MyMemberProfile = () => {
     const { user } = useContext(AuthContext);
 
     const fetchProfile = async () => {
         if (!user) throw new Error("User not authenticated");
 
-        const token = await user.getIdToken();
+        try {
+            const token = await user.getIdToken(true); // force refresh to ensure token validity
 
-        const res = await fetch(`http://localhost:3000/users/${user.email}`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        if (!res.ok) {
-            throw new Error("Failed to fetch profile");
+            const res = await fetch(`http://localhost:3000/users/${user.email}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json().catch(() => ({}));
+                console.error("Failed to fetch profile", res.status, errorData);
+                throw new Error(`Failed to fetch profile: ${res.status} ${errorData.message || ""}`);
+            }
+
+            return res.json();
+        } catch (error) {
+            console.error("Profile fetch error:", error);
+            throw error;
         }
-        return res.json();
     };
 
     const fetchAgreement = async () => {
         if (!user) throw new Error("User not authenticated");
 
-        const token = await user.getIdToken();
+        try {
+            const token = await user.getIdToken(true);
 
-        const res = await fetch(`http://localhost:3000/agreements/user/${user.email}`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        if (!res.ok) {
-            throw new Error("Failed to fetch agreement");
+            const res = await fetch(`http://localhost:3000/agreements/user/${user.email}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json().catch(() => ({}));
+                console.error("Failed to fetch agreement", res.status, errorData);
+                throw new Error(`Failed to fetch agreement: ${res.status} ${errorData.message || ""}`);
+            }
+
+            return res.json();
+        } catch (error) {
+            console.error("Agreement fetch error:", error);
+            throw error;
         }
-        return res.json();
     };
 
-    const { data: profile, isLoading: loadingProfile } = useQuery({
+    const {
+        data: profile,
+        isLoading: loadingProfile,
+        isError: isErrorProfile,
+        error: errorProfile,
+    } = useQuery({
         queryKey: ["profile", user?.email],
         queryFn: fetchProfile,
         enabled: !!user?.email,
+        retry: false,
     });
 
-    const { data: agreement, isLoading: loadingAgreement } = useQuery({
+    const {
+        data: agreement,
+        isLoading: loadingAgreement,
+        isError: isErrorAgreement,
+        error: errorAgreement,
+    } = useQuery({
         queryKey: ["agreement", user?.email],
         queryFn: fetchAgreement,
         enabled: !!user?.email,
+        retry: false,
     });
 
     if (loadingProfile || loadingAgreement) {
         return <p className="text-center text-gray-500">Loading profile...</p>;
+    }
+
+    if (isErrorProfile || isErrorAgreement) {
+        return (
+            <p className="text-center text-red-500">
+                Error loading profile: {errorProfile?.message || errorAgreement?.message}
+            </p>
+        );
     }
 
     if (!profile || !profile.email) {
@@ -106,4 +144,4 @@ const MyProfile = () => {
     );
 };
 
-export default MyProfile;
+export default MyMemberProfile;

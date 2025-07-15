@@ -3,8 +3,13 @@ import Swal from "sweetalert2";
 import { useContext } from "react";
 import { AuthContext } from "../../../provider/AuthProvider";
 
-const fetchMembers = async () => {
-    const res = await fetch("http://localhost:3000/users");
+const fetchMembers = async (token) => {
+    const res = await fetch("http://localhost:3000/users", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!res.ok) throw new Error("Failed to fetch members");
     const data = await res.json();
     return data.filter(user => user.role === "member");
 };
@@ -15,6 +20,10 @@ const updateRole = async ({ id, role }) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role }),
     });
+    if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.message || "Failed to update role");
+    }
     return res.json();
 };
 
@@ -22,12 +31,13 @@ const ManageMembers = () => {
     const queryClient = useQueryClient();
     const { user } = useContext(AuthContext);
 
-    const { data: members = [], isLoading } = useQuery({
+    const { data: members = [], isLoading, error } = useQuery({
         queryKey: ["members"],
-        queryFn: fetchMembers,
+        queryFn: () => user?.getIdToken().then(token => fetchMembers(token)),
+        enabled: !!user,
     });
 
-    const { mutate: removeMember, isPending: removing } = useMutation({
+    const { mutate: removeMember, isLoading: removing } = useMutation({
         mutationFn: ({ id }) => updateRole({ id, role: "user" }),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["members"] });
@@ -39,6 +49,9 @@ const ManageMembers = () => {
                 showConfirmButton: false,
             });
         },
+        onError: (error) => {
+            Swal.fire("Error", error.message, "error");
+        }
     });
 
     const handleRemove = (id) => {
@@ -56,6 +69,8 @@ const ManageMembers = () => {
             }
         });
     };
+
+    if (error) return <p className="text-red-500 text-center mt-4">{error.message}</p>;
 
     return (
         <div className="max-w-4xl mx-auto p-4">

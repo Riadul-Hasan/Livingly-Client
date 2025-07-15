@@ -1,15 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import Swal from "sweetalert2";
+import { AuthContext } from "../../../provider/AuthProvider";
 
 const CouponsManager = () => {
+    const { user } = useContext(AuthContext);
     const [coupons, setCoupons] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // Fetch coupons (only active ones per your GET /coupons)
+    // Fetch coupons with token in header
     const fetchCoupons = async () => {
+        if (!user) return;
         setLoading(true);
         try {
-            const res = await fetch("http://localhost:3000/coupons");
+            const token = await user.getIdToken();
+            const res = await fetch("http://localhost:3000/coupons", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
             if (!res.ok) throw new Error("Failed to fetch coupons");
             const data = await res.json();
             setCoupons(data);
@@ -22,9 +30,9 @@ const CouponsManager = () => {
 
     useEffect(() => {
         fetchCoupons();
-    }, []);
+    }, [user]);
 
-    // Toggle availability using your PATCH /coupons/:id
+    // Toggle coupon availability without token
     const toggleCouponAvailability = async (coupon) => {
         const { _id, isActive } = coupon;
 
@@ -59,7 +67,7 @@ const CouponsManager = () => {
                     "success"
                 );
 
-                // Refresh the coupons list after update
+                // Refresh coupons list
                 fetchCoupons();
             } catch (error) {
                 Swal.fire("Error", error.message, "error");
