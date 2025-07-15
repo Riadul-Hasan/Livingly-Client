@@ -34,10 +34,10 @@ const Navbar = () => {
                     <div className="flex-shrink-0 flex items-center">
                         <Link to="/" className="flex items-center space-x-2">
                             <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold text-xl">
-                                LN
+                                L
                             </div>
                             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                                LuxuryNest
+                                Livingly
                             </span>
                         </Link>
                     </div>
