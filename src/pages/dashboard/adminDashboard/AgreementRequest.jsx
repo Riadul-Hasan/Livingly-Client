@@ -1,17 +1,35 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Swal from "sweetalert2";
+import { useContext } from "react";
+import { AuthContext } from "../../../provider/AuthProvider";
 
-const fetchAgreements = async () => {
-    const res = await fetch("http://localhost:3000/agreements");
+// Secure fetchAgreements with token
+const fetchAgreements = async (user) => {
+    if (!user) throw new Error("User not authenticated");
+
+    const token = await user.getIdToken();
+
+    const res = await fetch("http://localhost:3000/agreements", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    if (!res.ok) {
+        throw new Error("Failed to fetch agreements");
+    }
+
     return res.json();
 };
 
 const AgreementRequest = () => {
+    const { user } = useContext(AuthContext);
     const queryClient = useQueryClient();
 
     const { data: agreements = [], isLoading } = useQuery({
         queryKey: ["agreements"],
-        queryFn: fetchAgreements,
+        queryFn: () => fetchAgreements(user),
+        enabled: !!user,
     });
 
     const acceptMutation = useMutation({

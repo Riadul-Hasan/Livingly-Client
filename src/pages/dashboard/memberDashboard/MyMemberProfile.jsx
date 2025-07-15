@@ -2,28 +2,50 @@ import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { AuthContext } from "../../../provider/AuthProvider";
 
-const fetchProfile = async (email) => {
-    const res = await fetch(`http://localhost:3000/users/${email}`);
-    return res.json();
-};
-
-const fetchAgreement = async (email) => {
-    const res = await fetch(`http://localhost:3000/agreements/user/${email}`);
-    return res.json();
-};
-
 const MyProfile = () => {
     const { user } = useContext(AuthContext);
 
+    const fetchProfile = async () => {
+        if (!user) throw new Error("User not authenticated");
+
+        const token = await user.getIdToken();
+
+        const res = await fetch(`http://localhost:3000/users/${user.email}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+        if (!res.ok) {
+            throw new Error("Failed to fetch profile");
+        }
+        return res.json();
+    };
+
+    const fetchAgreement = async () => {
+        if (!user) throw new Error("User not authenticated");
+
+        const token = await user.getIdToken();
+
+        const res = await fetch(`http://localhost:3000/agreements/user/${user.email}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+        if (!res.ok) {
+            throw new Error("Failed to fetch agreement");
+        }
+        return res.json();
+    };
+
     const { data: profile, isLoading: loadingProfile } = useQuery({
         queryKey: ["profile", user?.email],
-        queryFn: () => fetchProfile(user?.email),
+        queryFn: fetchProfile,
         enabled: !!user?.email,
     });
 
     const { data: agreement, isLoading: loadingAgreement } = useQuery({
         queryKey: ["agreement", user?.email],
-        queryFn: () => fetchAgreement(user?.email),
+        queryFn: fetchAgreement,
         enabled: !!user?.email,
     });
 
@@ -56,7 +78,7 @@ const MyProfile = () => {
                                 <td className="font-semibold">Agreement Accept Date:</td>
                                 <td>
                                     {agreement?.status === "checked"
-                                        ? new Date(agreement?.requestDate).toLocaleDateString()
+                                        ? new Date(agreement?.date).toLocaleDateString()
                                         : "N/A"}
                                 </td>
                             </tr>

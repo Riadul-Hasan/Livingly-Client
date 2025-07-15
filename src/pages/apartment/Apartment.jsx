@@ -81,7 +81,12 @@ const Apartment = () => {
                 draggable: true
             });
         } catch (error) {
-            toast.error(error.response?.data?.message || "Failed to request agreement");
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Already applied!",
+
+            });
         }
     };
 
