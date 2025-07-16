@@ -10,7 +10,7 @@ import {
 import { AuthContext } from '../../../provider/AuthProvider';
 import { RiAdminFill } from 'react-icons/ri';
 
-const DashboardLayout = () => {
+const UserDashboardLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [role, setRole] = useState(null);
@@ -345,4 +345,4 @@ const DashboardLayout = () => {
     );
 };
 
-export default DashboardLayout;
+export default UserDashboardLayout;

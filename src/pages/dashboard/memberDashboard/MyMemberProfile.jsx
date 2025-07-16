@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { AuthContext } from "../../../provider/AuthProvider";
+import { motion } from "framer-motion";
+import { FiUser, FiMail, FiCalendar, FiHome, FiLayers, FiDollarSign } from "react-icons/fi";
 
 const MyMemberProfile = () => {
     const { user } = useContext(AuthContext);
@@ -79,68 +81,205 @@ const MyMemberProfile = () => {
         retry: false,
     });
 
-    if (loadingProfile || loadingAgreement) {
-        return <p className="text-center text-gray-500">Loading profile...</p>;
-    }
+    // Animation variants
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1
+            }
+        }
+    };
 
-    if (isErrorProfile || isErrorAgreement) {
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5
+            }
+        }
+    };
+
+    // Loading state
+    if (loadingProfile || loadingAgreement) {
         return (
-            <p className="text-center text-red-500">
-                Error loading profile: {errorProfile?.message || errorAgreement?.message}
-            </p>
+            <div className="flex justify-center items-center h-64">
+                <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full"
+                />
+            </div>
         );
     }
 
+    // Error state
+    if (isErrorProfile || isErrorAgreement) {
+        return (
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="max-w-md mx-auto p-6 bg-red-50 rounded-lg shadow-sm"
+            >
+                <div className="text-center">
+                    <div className="text-red-500 text-5xl mb-4">⚠️</div>
+                    <h3 className="text-xl font-semibold text-red-600 mb-2">Error Loading Profile</h3>
+                    <p className="text-red-500">{errorProfile?.message || errorAgreement?.message}</p>
+                </div>
+            </motion.div>
+        );
+    }
+
+    // No profile state
     if (!profile || !profile.email) {
-        return <p className="text-center text-gray-500">No profile found.</p>;
+        return (
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-sm text-center"
+            >
+                <div className="text-gray-400 text-5xl mb-4">👤</div>
+                <h3 className="text-xl font-semibold text-gray-600">No Profile Found</h3>
+            </motion.div>
+        );
     }
 
     return (
-        <div className="max-w-xl mx-auto p-4">
-            <div className="bg-white shadow rounded-lg p-6">
-                <div className="flex flex-col items-center">
-                    <img
-                        src={profile.photoURL || "https://via.placeholder.com/150"}
-                        alt={profile.name}
-                        className="w-32 h-32 rounded-full object-cover border-4 border-indigo-500"
-                    />
-                    <h2 className="text-2xl font-semibold mt-4">{profile.name || "N/A"}</h2>
-                    <p className="text-gray-600">{profile.email}</p>
+        <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+            className="max-w-4xl mx-auto p-4"
+        >
+            <motion.div
+                variants={itemVariants}
+                className="bg-gradient-to-br from-indigo-50 to-blue-50 shadow-xl rounded-2xl overflow-hidden"
+            >
+                {/* Profile Header */}
+                <div className="relative bg-gradient-to-r from-indigo-500 to-blue-600 p-6 text-white">
+                    <div className="absolute top-0 left-0 w-full h-full opacity-10">
+                        <div className="pattern-dots pattern-blue-500 pattern-bg-transparent pattern-size-6 pattern-opacity-100 w-full h-full" />
+                    </div>
+
+                    <motion.div
+                        whileHover={{ scale: 1.03 }}
+                        className="flex flex-col items-center relative z-10"
+                    >
+                        <motion.img
+                            initial={{ scale: 0.8 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: "spring", stiffness: 200 }}
+                            src={profile.photoURL || "https://via.placeholder.com/150"}
+                            alt={profile.name}
+                            className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+                        />
+                        <motion.h2
+                            whileHover={{ scale: 1.02 }}
+                            className="text-2xl font-bold mt-4 text-center"
+                        >
+                            {profile.name || "N/A"}
+                        </motion.h2>
+                        <div className="flex items-center mt-2 text-blue-100">
+                            <FiMail className="mr-2" />
+                            <p>{profile.email}</p>
+                        </div>
+                    </motion.div>
                 </div>
 
-                <div className="mt-6">
-                    <h3 className="text-lg font-semibold mb-2 text-indigo-600">Agreement Information</h3>
-                    <table className="table w-full">
-                        <tbody>
-                            <tr>
-                                <td className="font-semibold">Agreement Accept Date:</td>
-                                <td>
-                                    {agreement?.status === "checked"
-                                        ? new Date(agreement?.date).toLocaleDateString()
-                                        : "N/A"}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="font-semibold">Floor No:</td>
-                                <td>{agreement?.floor || "N/A"}</td>
-                            </tr>
-                            <tr>
-                                <td className="font-semibold">Block Name:</td>
-                                <td>{agreement?.block || "N/A"}</td>
-                            </tr>
-                            <tr>
-                                <td className="font-semibold">Room No:</td>
-                                <td>{agreement?.apartmentNo || "N/A"}</td>
-                            </tr>
-                            <tr>
-                                <td className="font-semibold">Rent:</td>
-                                <td>৳ {agreement?.rent || "N/A"}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+                {/* Agreement Information */}
+                <motion.div
+                    variants={itemVariants}
+                    className="p-6"
+                >
+                    <motion.h3
+                        whileHover={{ x: 5 }}
+                        className="text-xl font-semibold mb-4 text-indigo-700 flex items-center"
+                    >
+                        <FiHome className="mr-2" />
+                        Residence Information
+                    </motion.h3>
+
+                    <motion.div
+                        variants={containerVariants}
+                        className="grid md:grid-cols-2 gap-4"
+                    >
+                        {/* Agreement Status */}
+                        <motion.div
+                            variants={itemVariants}
+                            whileHover={{ scale: 1.02 }}
+                            className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-400"
+                        >
+                            <div className="flex items-center text-gray-600 mb-1">
+                                <FiCalendar className="mr-2" />
+                                <span className="font-medium">Agreement Date</span>
+                            </div>
+                            <p className="text-lg font-semibold">
+                                {agreement?.status === "checked"
+                                    ? new Date(agreement?.date).toLocaleDateString()
+                                    : "N/A"}
+                            </p>
+                        </motion.div>
+
+                        {/* Floor */}
+                        <motion.div
+                            variants={itemVariants}
+                            whileHover={{ scale: 1.02 }}
+                            className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-400"
+                        >
+                            <div className="flex items-center text-gray-600 mb-1">
+                                <FiLayers className="mr-2" />
+                                <span className="font-medium">Floor No</span>
+                            </div>
+                            <p className="text-lg font-semibold">{agreement?.floor || "N/A"}</p>
+                        </motion.div>
+
+                        {/* Block */}
+                        <motion.div
+                            variants={itemVariants}
+                            whileHover={{ scale: 1.02 }}
+                            className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-400"
+                        >
+                            <div className="flex items-center text-gray-600 mb-1">
+                                <FiHome className="mr-2" />
+                                <span className="font-medium">Block Name</span>
+                            </div>
+                            <p className="text-lg font-semibold">{agreement?.block || "N/A"}</p>
+                        </motion.div>
+
+                        {/* Room */}
+                        <motion.div
+                            variants={itemVariants}
+                            whileHover={{ scale: 1.02 }}
+                            className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-400"
+                        >
+                            <div className="flex items-center text-gray-600 mb-1">
+                                <FiUser className="mr-2" />
+                                <span className="font-medium">Room No</span>
+                            </div>
+                            <p className="text-lg font-semibold">{agreement?.apartmentNo || "N/A"}</p>
+                        </motion.div>
+
+                        {/* Rent */}
+                        <motion.div
+                            variants={itemVariants}
+                            whileHover={{ scale: 1.02 }}
+                            className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-yellow-400 md:col-span-2"
+                        >
+                            <div className="flex items-center text-gray-600 mb-1">
+                                <FiDollarSign className="mr-2" />
+                                <span className="font-medium">Monthly Rent</span>
+                            </div>
+                            <p className="text-2xl font-bold text-indigo-600">
+                                ৳ {agreement?.rent ? agreement.rent.toLocaleString() : "N/A"}
+                            </p>
+                        </motion.div>
+                    </motion.div>
+                </motion.div>
+            </motion.div>
+        </motion.div>
     );
 };
 

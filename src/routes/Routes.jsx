@@ -20,6 +20,7 @@ import PaymentHistory from "../pages/dashboard/memberDashboard/PaymentHistory";
 import MyApartment from "../pages/dashboard/memberDashboard/MyApartment";
 import PaymentCheckout from "../pages/dashboard/memberDashboard/PaymentCheckout";
 import AdminProfile from "../pages/dashboard/adminDashboard/AdminProfile";
+import DashboardContent from "../pages/dashboard/userDashboard/DashboardContent";
 
 
 export const router = createBrowserRouter([
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
         path: "/dashboard",
         Component: UserDashboardLayout,
         children: [
+            {
+                index: true,
+                Component: DashboardContent
+            },
             {
                 path: "my-profile",
                 Component: MyProfile
