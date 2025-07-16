@@ -294,7 +294,7 @@ const UserDashboardLayout = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 {/* Top Bar */}
                 <motion.header
-                    className="bg-white shadow-sm p-4 flex items-center justify-between"
+                    className="bg-white shadow-sm lg:hidden p-4 flex items-center justify-between"
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.1 }}
@@ -333,7 +333,7 @@ const UserDashboardLayout = () => {
 
                 {/* Main Content Area */}
                 <motion.main
-                    className="flex-1 p-4 md:p-6 overflow-y-auto bg-gradient-to-br from-gray-50 to-blue-50"
+                    className="flex-1  overflow-y-auto bg-gradient-to-br from-gray-50 to-blue-50"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.2 }}
