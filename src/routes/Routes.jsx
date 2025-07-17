@@ -21,6 +21,7 @@ import MyApartment from "../pages/dashboard/memberDashboard/MyApartment";
 import PaymentCheckout from "../pages/dashboard/memberDashboard/PaymentCheckout";
 import AdminProfile from "../pages/dashboard/adminDashboard/AdminProfile";
 import DashboardContent from "../pages/dashboard/userDashboard/DashboardContent";
+import PrivateRoute from "../provider/PrivateRoute";
 
 
 export const router = createBrowserRouter([
@@ -49,7 +50,7 @@ export const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        Component: UserDashboardLayout,
+        element: <PrivateRoute><UserDashboardLayout></UserDashboardLayout></PrivateRoute>,
         children: [
             {
                 index: true,

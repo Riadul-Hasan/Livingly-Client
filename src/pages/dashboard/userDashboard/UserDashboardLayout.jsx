@@ -69,8 +69,8 @@ const UserDashboardLayout = () => {
             { path: "/dashboard/make-announcement", name: "Make Announcement", icon: <FiFileText /> },
             { path: "/dashboard/agreement-requests", name: "Agreement Requests", icon: <FiMessageSquare /> },
             { path: "/dashboard/manage-coupons", name: "Manage Coupons", icon: <FiTag /> },
-            { path: "/dashboard/reports", name: "Reports", icon: <FiPieChart /> },
-            { path: "/dashboard/settings", name: "System Settings", icon: <FiSettings /> }
+            // { path: "/dashboard/reports", name: "Reports", icon: <FiPieChart /> },
+            // { path: "/dashboard/settings", name: "System Settings", icon: <FiSettings /> }
         );
     }
 

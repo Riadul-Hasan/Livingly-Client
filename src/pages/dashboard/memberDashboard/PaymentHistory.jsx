@@ -88,7 +88,7 @@ const PaymentHistory = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="p-4 max-w-6xl mx-auto"
+            className="p-4 container py-20 mx-auto"
         >
             <motion.div
                 initial={{ y: -20, opacity: 0 }}

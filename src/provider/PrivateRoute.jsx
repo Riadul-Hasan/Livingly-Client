@@ -1,7 +1,8 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthProvider';
 import { Navigate } from 'react-router';
-import Loading from '../components/Loading';
+import Loading from '../loading/Loading';
+
 
 
 const PrivateRoute = ({ children }) => {
