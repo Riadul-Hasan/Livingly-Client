@@ -2,7 +2,7 @@ import { FaFacebook, FaTwitter, FaInstagram, FaPhone, FaEnvelope, FaMapMarkerAlt
 
 const Footer = () => {
     return (
-        <footer className="bg-gradient-to-r from-gray-50 to-blue-50 border-t border-gray-200 py-10">
+        <footer className="bg-gradient-to-r from-gray-50 to-blue-100 border-t border-gray-200 py-10">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
 
