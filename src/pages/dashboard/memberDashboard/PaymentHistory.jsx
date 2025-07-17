@@ -165,7 +165,7 @@ const PaymentHistory = () => {
                                                 {payment.month}
                                             </td>
                                             <td className="px-4 py-4 text-sm font-semibold text-gray-800">
-                                                ৳{payment.rent}
+                                                $ {payment.rent}
                                             </td>
                                             <td className="px-4 py-4 text-sm text-gray-600">
                                                 {payment.discountPercentage || 0}%
