@@ -11,9 +11,9 @@ const MyMemberProfile = () => {
         if (!user) throw new Error("User not authenticated");
 
         try {
-            const token = await user.getIdToken(true); // force refresh to ensure token validity
+            const token = await user.accessToken; // force refresh to ensure token validity
 
-            const res = await fetch(`http://localhost:3000/users/${user.email}`, {
+            const res = await fetch(`https://apartment-server-five.vercel.app/users/${user.email}`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -38,7 +38,7 @@ const MyMemberProfile = () => {
         try {
             const token = await user.getIdToken(true);
 
-            const res = await fetch(`http://localhost:3000/agreements/user/${user.email}`, {
+            const res = await fetch(`https://apartment-server-five.vercel.app/agreements/user/${user.email}`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -174,6 +174,7 @@ const MyMemberProfile = () => {
                             transition={{ type: "spring", stiffness: 200 }}
                             src={profile.photoURL || "https://via.placeholder.com/150"}
                             alt={profile.name}
+                            referrerPolicy="no-referrer"
                             className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
                         />
                         <motion.h2

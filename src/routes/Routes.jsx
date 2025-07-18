@@ -22,6 +22,7 @@ import PaymentCheckout from "../pages/dashboard/memberDashboard/PaymentCheckout"
 import AdminProfile from "../pages/dashboard/adminDashboard/AdminProfile";
 import DashboardContent from "../pages/dashboard/userDashboard/DashboardContent";
 import PrivateRoute from "../provider/PrivateRoute";
+import ErrorPage from "../pages/errorPage/ErrorPage";
 
 
 export const router = createBrowserRouter([
@@ -112,6 +113,6 @@ export const router = createBrowserRouter([
     },
     {
         path: "*",
-        element: <p>Eroor....</p>
+        Component: ErrorPage
     }
 ]);

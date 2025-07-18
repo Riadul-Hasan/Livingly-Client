@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/effect-fade';
 import Hero1 from "../assets/hero1.jpg";
 import Hero2 from "../assets/hero2.jpg";
+import { Link } from 'react-router';
 
 
 const HeroSection = () => {
@@ -84,13 +85,15 @@ const HeroSection = () => {
                                 >
                                     {banner.description}
                                 </motion.p>
-                                <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="bg-blue-400 hover:bg-white hover:text-black text-white px-8 py-3 rounded-lg text-lg font-medium transition-all duration-300"
-                                >
-                                    {banner.buttonText}
-                                </motion.button>
+                                <Link to="/apartment">
+                                    <motion.button
+                                        whileHover={{ scale: 1.05 }}
+                                        whileTap={{ scale: 0.95 }}
+                                        className="bg-blue-400 hover:bg-white hover:text-black text-white px-8 py-3 rounded-lg text-lg font-medium transition-all duration-300"
+                                    >
+                                        {banner.buttonText}
+                                    </motion.button>
+                                </Link>
                             </motion.div>
                         </div>
                     </SwiperSlide>

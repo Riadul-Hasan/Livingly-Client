@@ -14,10 +14,10 @@ const PaymentHistory = () => {
 
         const fetchPayments = async (currentUser) => {
             try {
-                const token = await currentUser.getIdToken();
+                const token = await currentUser.accessToken;
                 const email = currentUser.email;
 
-                const res = await fetch(`http://localhost:3000/payments?email=${email}`, {
+                const res = await fetch(`https://apartment-server-five.vercel.app/payments?email=${email}`, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",

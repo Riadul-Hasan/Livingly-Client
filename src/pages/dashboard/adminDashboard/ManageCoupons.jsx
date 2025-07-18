@@ -13,8 +13,8 @@ const CouponsManager = () => {
         if (!user) return;
         setLoading(true);
         try {
-            const token = await user.getIdToken();
-            const res = await fetch("http://localhost:3000/coupons", {
+            const token = await user.accessToken;
+            const res = await fetch("https://apartment-server-five.vercel.app/coupons", {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -58,11 +58,11 @@ const CouponsManager = () => {
 
         if (result.isConfirmed) {
             try {
-                const res = await fetch(`http://localhost:3000/coupons/${_id}`, {
+                const res = await fetch(`https://apartment-server-five.vercel.app/coupons/${_id}`, {
                     method: "PATCH",
                     headers: {
                         "Content-Type": "application/json",
-                        Authorization: `Bearer ${await user.getIdToken()}`,
+                        Authorization: `Bearer ${await user.accessToken}`,
                     },
                     body: JSON.stringify({ isActive: !isActive }),
                 });

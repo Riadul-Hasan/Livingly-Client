@@ -47,6 +47,18 @@ const Register = () => {
             return;
         }
 
+        if (!/^(?=.*[A-Z]).*$/.test(password)) {
+            setError("Password must contain at least one uppercase letter");
+            setIsSubmitting(false);
+            return;
+        }
+
+        if (!/^(?=.*[a-z]).*$/.test(password)) {
+            setError("Password must contain at least one lowercase letter");
+            setIsSubmitting(false);
+            return;
+        }
+
         createUser(email, password)
             .then(result => {
                 const user = result.user;
@@ -60,7 +72,7 @@ const Register = () => {
                     });
 
                 const userProfile = { name, email, photoURL: photoUrl };
-                fetch('http://localhost:3000/users', {
+                fetch('https://apartment-server-five.vercel.app/users', {
                     method: "POST",
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(userProfile)
@@ -171,7 +183,7 @@ const Register = () => {
                 />
             ))}
 
-            <div className="w-full max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 z-10">
+            <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 z-10">
                 {/* Left Column - Visual (hidden on mobile) */}
                 <motion.div
                     className="hidden lg:flex flex-col justify-center p-6 relative"

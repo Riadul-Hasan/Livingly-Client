@@ -1,4 +1,4 @@
-import { FaFacebook, FaTwitter, FaInstagram, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaFacebook, FaPhone, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
     return (
@@ -29,14 +29,26 @@ const Footer = () => {
                     <div className="space-y-4">
                         <h3 className="text-lg font-medium text-gray-800">Follow Us</h3>
                         <div className="flex space-x-4">
-                            <a href="#" className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-blue-500 hover:text-white transition-colors">
+                            <a
+                                href="https://www.facebook.com/riad.hasan.39142072/"
+                                className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-blue-600 hover:text-white transition-colors"
+                                aria-label="Facebook"
+                            >
                                 <FaFacebook className="text-xl" />
                             </a>
-                            <a href="#" className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-blue-400 hover:text-white transition-colors">
-                                <FaTwitter className="text-xl" />
+                            <a
+                                href="https://github.com/Riadul-Hasan"
+                                className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-gray-800 hover:text-white transition-colors"
+                                aria-label="GitHub"
+                            >
+                                <FaGithub className="text-xl" />
                             </a>
-                            <a href="#" className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-pink-500 hover:text-white transition-colors">
-                                <FaInstagram className="text-xl" />
+                            <a
+                                href="https://www.linkedin.com/in/riadul-hasan-riad/"
+                                className="bg-white p-3 rounded-lg shadow-sm text-gray-700 hover:bg-blue-700 hover:text-white transition-colors"
+                                aria-label="LinkedIn"
+                            >
+                                <FaLinkedin className="text-xl" />
                             </a>
                         </div>
                     </div>

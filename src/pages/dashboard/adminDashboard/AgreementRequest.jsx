@@ -20,9 +20,9 @@ import {
 const fetchAgreements = async (user) => {
     if (!user) throw new Error("User not authenticated");
 
-    const token = await user.getIdToken();
+    const token = await user.accessToken;
 
-    const res = await fetch("http://localhost:3000/agreements", {
+    const res = await fetch("https://apartment-server-five.vercel.app/agreements", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -47,7 +47,7 @@ const AgreementRequest = () => {
 
     const acceptMutation = useMutation({
         mutationFn: async (id) => {
-            const res = await fetch(`http://localhost:3000/agreements/accept/${id}`, {
+            const res = await fetch(`https://apartment-server-five.vercel.app/agreements/accept/${id}`, {
                 method: "PATCH",
             });
             return res.json();
@@ -67,7 +67,7 @@ const AgreementRequest = () => {
 
     const rejectMutation = useMutation({
         mutationFn: async (id) => {
-            const res = await fetch(`http://localhost:3000/agreements/reject/${id}`, {
+            const res = await fetch(`https://apartment-server-five.vercel.app/agreements/reject/${id}`, {
                 method: "PATCH",
             });
             return res.json();

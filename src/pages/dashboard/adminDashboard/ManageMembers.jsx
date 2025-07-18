@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiUser, FiMail, FiTrash2, FiLoader, FiUsers } from "react-icons/fi";
 
 const fetchMembers = async (token) => {
-    const res = await fetch("http://localhost:3000/users", {
+    const res = await fetch("https://apartment-server-five.vercel.app/users", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -17,7 +17,7 @@ const fetchMembers = async (token) => {
 };
 
 const updateRole = async ({ id, role }) => {
-    const res = await fetch(`http://localhost:3000/users/${id}`, {
+    const res = await fetch(`https://apartment-server-five.vercel.app/users/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role }),
@@ -31,12 +31,16 @@ const updateRole = async ({ id, role }) => {
 
 const ManageMembers = () => {
     const queryClient = useQueryClient();
-    const { user } = useContext(AuthContext);
+    const { user, loading } = useContext(AuthContext);
 
     const { data: members = [], isLoading, error } = useQuery({
         queryKey: ["members"],
-        queryFn: () => user?.getIdToken().then(token => fetchMembers(token)),
-        enabled: !!user,
+        queryFn: async () => {
+            // const token = await user.getIdToken();
+            const token = await user.accessToken;
+            return fetchMembers(token);
+        },
+        enabled: !!user && !loading,
     });
 
     const { mutate: removeMember, isLoading: removing } = useMutation({

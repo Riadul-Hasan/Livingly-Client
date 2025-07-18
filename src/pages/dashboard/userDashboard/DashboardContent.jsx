@@ -13,8 +13,8 @@ const DashboardContent = () => {
         const fetchRole = async () => {
             if (!user?.email) return;
             try {
-                const token = await user.getIdToken();
-                const res = await fetch(`http://localhost:3000/users/${user.email}`, {
+                const token = await user.accessToken;
+                const res = await fetch(`https://apartment-server-five.vercel.app/users/${user.email}`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }

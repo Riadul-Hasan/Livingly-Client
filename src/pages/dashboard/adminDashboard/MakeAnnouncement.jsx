@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { FiSend, FiLoader, FiAlertCircle, FiInfo } from "react-icons/fi";
 
 const postAnnouncement = async (announcement) => {
-    const res = await fetch("http://localhost:3000/announcements", {
+    const res = await fetch("https://apartment-server-five.vercel.app/announcements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(announcement),

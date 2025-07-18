@@ -3,6 +3,7 @@ import React, { createContext, useEffect, useState } from 'react';
 import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import app from '../firebase/firebase.init';
 
+
 export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
@@ -36,7 +37,7 @@ const AuthProvider = ({ children }) => {
         };
 
         try {
-            const res = await fetch('http://localhost:3000/users', {
+            const res = await fetch('https://apartment-server-five.vercel.app/users', {
                 method: "POST",
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(userProfile)
@@ -58,6 +59,7 @@ const AuthProvider = ({ children }) => {
         return () => [
             unsubscribe()
         ]
+
     }, [auth])
     const logOut = () => {
         return signOut(auth)
@@ -66,6 +68,7 @@ const AuthProvider = ({ children }) => {
     const updateUser = (updatedData) => {
         return updateProfile(auth.currentUser, updatedData)
     }
+
 
 
     const authData = {

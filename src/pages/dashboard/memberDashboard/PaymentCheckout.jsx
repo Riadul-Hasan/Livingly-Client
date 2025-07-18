@@ -53,7 +53,7 @@ const PaymentForm = () => {
         }
         const createPaymentIntent = async () => {
             try {
-                const res = await fetch("http://localhost:3000/create-payment-intent", {
+                const res = await fetch("https://apartment-server-five.vercel.app/create-payment-intent", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ amount: discountedRent * 100 }),
@@ -90,7 +90,7 @@ const PaymentForm = () => {
         }
         setApplyingCoupon(true);
         try {
-            const res = await fetch(`http://localhost:3000/coupons/verify/${couponCode}`);
+            const res = await fetch(`https://apartment-server-five.vercel.app/coupons/verify/${couponCode}`);
             const data = await res.json();
             if (data.valid && data.coupon.isActive) {
                 const discount = data.coupon.discount;
@@ -168,9 +168,9 @@ const PaymentForm = () => {
             };
 
             try {
-                const token = await user.getIdToken();
+                const token = await user.accessToken;
 
-                const res = await fetch("http://localhost:3000/payments", {
+                const res = await fetch("https://apartment-server-five.vercel.app/payments", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
@@ -186,12 +186,12 @@ const PaymentForm = () => {
                         title: "Payment Successful",
                         text: "Your payment was successful and recorded!",
                     });
-                    navigate("/payment-success", { state: { paymentIntentId: paymentIntent.id } });
+                    navigate("/dashboard/payment-history");
                 } else {
                     Swal.fire({
                         icon: "error",
                         title: "Record Failed",
-                        text: "Payment processed but could not be recorded. Contact support.",
+                        text: "You already paid for that month. Contact support.",
                     });
                 }
             } catch (error) {
@@ -252,17 +252,17 @@ const PaymentForm = () => {
                     <div className="bg-gray-50 p-4 rounded-lg border">
                         <div className="flex justify-between mb-2">
                             <span>Original Rent:</span>
-                            <span>৳{paymentData.rent.toLocaleString()}</span>
+                            <span>$ {paymentData.rent.toLocaleString()}</span>
                         </div>
                         {discountPercentage > 0 && (
                             <div className="flex justify-between text-green-600 mb-2">
                                 <span>Discount ({discountPercentage}%):</span>
-                                <span>-৳{(paymentData.rent * discountPercentage / 100).toLocaleString()}</span>
+                                <span>-$ {(paymentData.rent * discountPercentage / 100).toLocaleString()}</span>
                             </div>
                         )}
                         <div className="flex justify-between font-semibold text-indigo-600 border-t pt-2">
                             <span>Total Payable:</span>
-                            <span>৳{discountedRent.toLocaleString()}</span>
+                            <span>$ {discountedRent.toLocaleString()}</span>
                         </div>
                     </div>
 
@@ -310,7 +310,7 @@ const PaymentForm = () => {
                             className="w-full bg-gradient-to-r from-indigo-600 to-blue-500 text-white py-3 rounded-lg font-medium shadow hover:shadow-lg flex items-center justify-center"
                         >
                             <FiCreditCard className="mr-2" />
-                            {processing ? "Processing..." : `Pay ৳${discountedRent.toLocaleString()}`}
+                            {processing ? "Processing..." : `Pay $ ${discountedRent.toLocaleString()}`}
                         </motion.button>
                     </form>
                 </div>

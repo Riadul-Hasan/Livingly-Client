@@ -11,9 +11,9 @@ const Announcements = () => {
     const fetchAnnouncements = async () => {
         if (!user) throw new Error("User not authenticated");
 
-        const token = await user.getIdToken();
+        const token = await user.accessToken;
 
-        const res = await fetch("http://localhost:3000/announcements", {
+        const res = await fetch("https://apartment-server-five.vercel.app/announcements", {
             headers: {
                 Authorization: `Bearer ${token}`,
             },

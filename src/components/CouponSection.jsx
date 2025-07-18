@@ -20,8 +20,8 @@ const CouponSection = () => {
             }
 
             try {
-                const token = await user.getIdToken();
-                const response = await fetch("http://localhost:3000/coupons", {
+                const token = await user.accessToken;
+                const response = await fetch("https://apartment-server-five.vercel.app/coupons", {
                     headers: { Authorization: `Bearer ${token}` },
                 });
 

@@ -8,7 +8,7 @@ import {
 } from "react-icons/fi";
 
 const fetchAgreement = async (email, token) => {
-    const res = await fetch(`http://localhost:3000/agreements/user/${email}`, {
+    const res = await fetch(`https://apartment-server-five.vercel.app/agreements/user/${email}`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -25,7 +25,7 @@ const MakePayment = () => {
     const { data: agreement, isLoading, isError, error, refetch } = useQuery({
         queryKey: ["agreement", user?.email],
         queryFn: async () => {
-            const token = await user.getIdToken();
+            const token = await user.accessToken;
             return fetchAgreement(user.email, token);
         },
         enabled: !!user?.email,

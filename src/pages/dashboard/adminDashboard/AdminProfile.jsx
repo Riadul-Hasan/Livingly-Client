@@ -8,9 +8,9 @@ import { FiUsers, FiHome, FiPercent, FiUser, FiPieChart } from "react-icons/fi";
 const fetchAdminSummary = async (user) => {
     if (!user) throw new Error("User not authenticated");
 
-    const token = await user.getIdToken();
+    const token = await user.accessToken;
 
-    const { data } = await axios.get("http://localhost:3000/admin/summary", {
+    const { data } = await axios.get("https://apartment-server-five.vercel.app/admin/summary", {
         headers: {
             Authorization: `Bearer ${token}`,
         },

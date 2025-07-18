@@ -66,7 +66,7 @@ const Apartment = () => {
         const fetchApartments = async () => {
             try {
                 setIsLoading(true);
-                const res = await axios.get("http://localhost:3000/apartments");
+                const res = await axios.get("https://apartment-server-five.vercel.app/apartments");
                 setApartments(res.data);
                 setFilteredApartments(res.data);
                 setIsLoading(false);
@@ -121,7 +121,7 @@ const Apartment = () => {
         };
 
         try {
-            await axios.post("http://localhost:3000/agreements", agreementData);
+            await axios.post("https://apartment-server-five.vercel.app/agreements", agreementData);
             Swal.fire({
                 title: "Request Sent!",
                 text: "Wait for admin approval.",
