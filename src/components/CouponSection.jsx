@@ -1,35 +1,25 @@
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPercentage } from "react-icons/fa";
 import { RiCoupon2Fill } from "react-icons/ri";
-import { AuthContext } from "../provider/AuthProvider";
 
 const CouponSection = () => {
-    const { user } = useContext(AuthContext);
     const [coupons, setCoupons] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // Same fetch logic as before
     useEffect(() => {
         const fetchCoupons = async () => {
-            if (!user) {
-                setError("Please login to view coupons");
-                setLoading(false);
-                return;
-            }
+            setLoading(true);
+            setError(null);
 
             try {
-                const token = await user.accessToken;
-                const response = await fetch("https://apartment-server-five.vercel.app/coupons", {
-                    headers: { Authorization: `Bearer ${token}` },
-                });
+                const response = await fetch("https://apartment-server-five.vercel.app/coupons");
 
                 if (!response.ok) throw new Error(`Failed to fetch: ${response.status}`);
 
                 const data = await response.json();
                 setCoupons(Array.isArray(data) ? data : []);
-                setError(null);
             } catch (err) {
                 console.error(err);
                 setError(err.message || "Error fetching coupons");
@@ -40,7 +30,7 @@ const CouponSection = () => {
         };
 
         fetchCoupons();
-    }, [user]);
+    }, []);
 
     // Animation variants
     const container = {
@@ -69,7 +59,7 @@ const CouponSection = () => {
 
     return (
         <section className="py-16 bg-blue-50">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 ">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-12">
                     <motion.h2
@@ -145,7 +135,7 @@ const CouponSection = () => {
                     </motion.div>
                 )}
 
-                {/* New Card Layout */}
+                {/* Coupon Cards */}
                 {!loading && !error && coupons.length > 0 && (
                     <motion.div
                         variants={container}
