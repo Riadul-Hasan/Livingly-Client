@@ -2,9 +2,9 @@ import React, { useEffect, useState, useContext } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../../provider/AuthProvider";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiTag, FiPercent, FiToggleLeft, FiToggleRight, FiLoader } from "react-icons/fi";
+import { FiTag, FiPercent, FiToggleLeft, FiToggleRight, FiLoader, FiPlus, FiEdit2 } from "react-icons/fi";
 
-const CouponsManager = () => {
+const ManageCoupon = () => {
     const { user } = useContext(AuthContext);
     const [coupons, setCoupons] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -93,6 +93,83 @@ const CouponsManager = () => {
         }
     };
 
+    const handleAddCoupon = async () => {
+        const { value: formValues } = await Swal.fire({
+            title: 'Create New Coupon',
+            html:
+                `<div class="text-left mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-1">Coupon Code</label>
+                    <input id="coupon-code" class="swal2-input w-full" placeholder="SUMMER20" required>
+                </div>
+                <div class="text-left mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-1">Discount Percentage</label>
+                    <input id="discount" class="swal2-input w-full" type="number" min="1" max="100" placeholder="20" required>
+                </div>
+                <div class="text-left">
+                    <label class="block text-gray-700 text-sm font-medium mb-1">Description</label>
+                    <textarea id="description" class="swal2-textarea w-full" placeholder="Summer special discount" rows="3"></textarea>
+                </div>`,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Create Coupon',
+            cancelButtonText: 'Cancel',
+            background: '#f8fafc',
+            preConfirm: () => {
+                return {
+                    code: document.getElementById('coupon-code').value.trim(),
+                    discount: parseInt(document.getElementById('discount').value),
+                    description: document.getElementById('description').value.trim(),
+                    isActive: true
+                }
+            },
+            validationMessage: 'Please fill all required fields',
+            didOpen: () => {
+                document.getElementById('coupon-code').focus();
+            }
+        });
+
+        if (formValues) {
+            try {
+                if (!formValues.code || isNaN(formValues.discount)) {
+                    throw new Error("Please provide valid coupon code and discount");
+                }
+
+                const token = await user.accessToken;
+                const res = await fetch("https://apartment-server-five.vercel.app/coupons", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(formValues),
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message || "Failed to add coupon");
+                }
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Success!",
+                    text: "Coupon created successfully",
+                    timer: 1500,
+                    showConfirmButton: false,
+                    background: '#f8fafc',
+                });
+
+                fetchCoupons();
+            } catch (error) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: error.message,
+                    background: '#f8fafc',
+                });
+            }
+        }
+    };
+
     if (loading) {
         return (
             <div className="flex justify-center items-center h-64">
@@ -128,8 +205,19 @@ const CouponsManager = () => {
                             </h2>
                             <p className="text-blue-100 mt-1">Manage discount coupons for your platform</p>
                         </div>
-                        <div className="bg-white/20 p-3 rounded-full">
-                            <FiTag className="text-xl" />
+                        <div className="flex items-center space-x-3">
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={handleAddCoupon}
+                                className="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg flex items-center transition-colors"
+                            >
+                                <FiPlus className="mr-2" />
+                                Add Coupon
+                            </motion.button>
+                            <div className="bg-white/20 p-3 rounded-full">
+                                <FiTag className="text-xl" />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -146,7 +234,16 @@ const CouponsManager = () => {
                                 <FiTag className="inline" />
                             </div>
                             <h3 className="text-xl font-semibold text-gray-600">No Coupons Found</h3>
-                            <p className="text-gray-500 mt-2">There are currently no coupons to display.</p>
+                            <p className="text-gray-500 mt-2">Start by adding your first coupon</p>
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={handleAddCoupon}
+                                className="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg flex items-center mx-auto transition-colors"
+                            >
+                                <FiPlus className="mr-2" />
+                                Add Coupon
+                            </motion.button>
                         </motion.div>
                     ) : (
                         <motion.div
@@ -179,6 +276,9 @@ const CouponsManager = () => {
                                             </div>
                                         </th>
                                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Description
+                                        </th>
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                             <div className="flex items-center">
                                                 <FiToggleRight className="mr-2" />
                                                 Status
@@ -208,6 +308,9 @@ const CouponsManager = () => {
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                     {coupon.discount ? `${coupon.discount}%` : "-"}
+                                                </td>
+                                                <td className="px-6 py-4 text-sm text-gray-500">
+                                                    {coupon.description || "No description"}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${coupon.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
@@ -247,4 +350,4 @@ const CouponsManager = () => {
     );
 };
 
-export default CouponsManager;
+export default ManageCoupon;

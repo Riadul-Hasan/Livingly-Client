@@ -68,23 +68,6 @@ cd ../server
 npm install
 ```
 
-### 3️⃣ Configure Environment Variables:
-
-- **Client (`client/.env`):**
-
-  ```
-  VITE_STRIPE_PUBLISHABLE_KEY=your_publishable_key
-  VITE_API_URL=https://your-server-url.com
-  ```
-
-- **Server (`server/.env`):**
-  ```
-  PORT=5000
-  MONGODB_URI=your_mongodb_connection_string
-  STRIPE_SECRET_KEY=your_stripe_secret_key
-  JWT_SECRET=your_jwt_secret
-  ```
-
 ### 4️⃣ Run the project:
 
 ```bash
